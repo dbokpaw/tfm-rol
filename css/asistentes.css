@@ -1,0 +1,598 @@
+/* Estilos para Ergon y Hodos (cada uno tiene su paleta personalizada)*/
+
+:root {
+    --azul-profundo: #4d82bc;
+    --azul-claro: #84b6f4;
+    --azul-suave: #c4dafa;
+    --rosa-principal: #f3c2ea;
+    --rosa-suave: #f5d7ef;
+    --texto-oscuro: #2c3e50;
+    --gris-fondo: #f8f9fa;
+    --morado-chat: #9b59b6;
+}
+
+/* Estilos básicos para los asistentes */
+
+.asistente-flotante {
+    position: fixed;
+    bottom: 100px;
+    z-index: 9999;
+    width: 200px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.asistente-flotante:hover {
+    transform: scale(1.1);
+}
+
+.asistente-flotante.left {
+    left: 30px;
+}
+
+.asistente-flotante.right {
+    right: 30px;
+}
+
+.asistente-flotante img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+}
+
+/* Bocadillo de diálogo (la base) */
+
+.bocadillo {
+    position: absolute;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    min-width: 300px;
+    max-width: 380px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 2px solid var(--azul-profundo);
+    font-family: 'Arial', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto-oscuro);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    bottom: 100%;
+    margin-bottom: 15px;
+}
+
+.asistente-flotante:hover .bocadillo {
+    opacity: 1;
+}
+
+/* Triángulo del bocadillo */
+.bocadillo::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 12px solid var(--azul-profundo);
+}
+
+.left .bocadillo {
+    left: 20px;
+}
+
+.left .bocadillo::before {
+    left: 30px;
+}
+
+.right .bocadillo {
+    right: 20px;
+}
+
+.right .bocadillo::before {
+    right: 30px;
+}
+
+/* Bocadillo interactivo (con formularios) */
+.bocadillo-input {
+    pointer-events: all;
+    min-width: 350px;
+    max-width: 420px;
+    background: white;
+}
+
+/* Botones generales */
+
+.boton-ergon, .boton-hodos {
+    width: 100%;
+    margin: 8px 0;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Estilos específicos para Ergon */
+.boton-ergon {
+    background: var(--azul-profundo);
+    color: white;
+}
+
+.boton-ergon:hover {
+    background: var(--azul-claro);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(77, 130, 188, 0.3);
+}
+
+/* Estilos específicos para Hodos */
+.boton-hodos {
+    background: var(--rosa-principal);
+    color: var(--texto-oscuro);
+}
+
+.boton-hodos:hover {
+    background: var(--rosa-suave);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(243, 194, 234, 0.4);
+}
+
+/* Botones de volver (grises) */
+.boton-ergon.volver, .boton-hodos.volver {
+    background: var(--azul-suave);
+    color: var(--texto-oscuro);
+}
+
+.boton-ergon.volver:hover, .boton-hodos.volver:hover {
+    background: var(--azul-claro);
+    color: white;
+}
+
+/* Botón de cerrar */
+.boton-ergon.cerrar, .boton-hodos.cerrar {
+    background: var(--rosa-principal);
+    color: var(--texto-oscuro);
+}
+
+.boton-ergon.cerrar:hover, .boton-hodos.cerrar:hover {
+    background: #ff4d4d;
+    color: white;
+}
+
+/* Botón especial para chat */
+.boton-chat {
+    background: var(--morado-chat) !important;
+    color: white !important;
+}
+
+.boton-chat:hover {
+    background: #8e44ad !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+}
+
+/* Elementos de formulario */
+
+.bocadillo-input input,
+.bocadillo-input select,
+.bocadillo-input textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 2px solid var(--azul-suave);
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border 0.3s ease;
+    background: var(--gris-fondo);
+    box-sizing: border-box;
+}
+
+.bocadillo-input input:focus,
+.bocadillo-input select:focus,
+.bocadillo-input textarea:focus {
+    outline: none;
+    border-color: var(--azul-profundo);
+}
+
+/* Títulos */
+.bocadillo strong {
+    color: var(--azul-profundo);
+    font-size: 18px;
+    display: block;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Las tarjetas y los contenedores */
+
+.tarjeta-contenido {
+    background: var(--gris-fondo);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    border-left: 4px solid var(--azul-profundo);
+}
+
+/* Tarjetas de ranking */
+.tarjeta-ranking {
+    background: var(--gris-fondo);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 15px;
+    border-left: 4px solid;
+    text-align: left;
+}
+
+.tarjeta-ranking.oro {
+    border-left-color: #FFD700;
+}
+
+.tarjeta-ranking.plata {
+    border-left-color: #C0C0C0;
+}
+
+.tarjeta-ranking.bronce {
+    border-left-color: #CD7F32;
+}
+
+/* Estilos para el chat */
+
+/* Bocadillo en modo chat - TAMAÑO FIJO Y VISIBLE (para que deje de dar problemas ._. ) */
+.bocadillo.bocadillo-chat {
+    position: absolute !important;
+    bottom: 120% !important;
+    right: 0 !important;
+    width: 450px !important;
+    min-width: 450px !important;
+    max-width: 450px !important;
+    height: 550px !important;
+    min-height: 550px !important;
+    max-height: 550px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
+    border-radius: 20px !important;
+    border: 2px solid var(--rosa-principal) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+    pointer-events: all !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    z-index: 10000 !important;
+}
+
+.bocadillo.bocadillo-chat::before {
+    display: none !important;
+}
+
+/* Contenedor interno del chat */
+.bocadillo.bocadillo-chat > div {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: white !important;
+    overflow: hidden !important;
+}
+
+/* Header del chat */
+.chat-header {
+    background: var(--rosa-principal);
+    color: var(--texto-oscuro);
+    padding: 15px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+    flex-shrink: 0;
+}
+
+/* Sugerencias container */
+.sugerencias-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    background: #f0f0f0;
+    flex-shrink: 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Área de mensajes */
+div[id^="chat-mensajes-"] {
+    flex: 1 !important;
+    padding: 15px !important;
+    overflow-y: auto !important;
+    min-height: 300px !important;
+    max-height: none !important;
+    background: #f9f9f9 !important;
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Contenedor del input - con esto lo fuerzo a que sea visible si dios quiere */
+.chat-input-container {
+    display: flex !important;
+    padding: 10px !important;
+    background: white !important;
+    border-top: 1px solid #eee !important;
+    flex-shrink: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: 65px !important;
+}
+
+/* Input de texto */
+.chat-input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--rosa-principal);
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+    color: #2c3e50;
+}
+
+/* Botón de enviar */
+.chat-send-btn {
+    width: 45px;
+    height: 45px;
+    margin-left: 10px;
+    background: var(--rosa-principal);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+/* Ajustes responsive */
+@media (max-width: 768px) {
+    .bocadillo.bocadillo-chat {
+        width: 350px !important;
+        min-width: 350px !important;
+        max-width: 350px !important;
+        height: 500px !important;
+        min-height: 500px !important;
+        max-height: 500px !important;
+        right: -20px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .bocadillo.bocadillo-chat {
+        width: 300px !important;
+        min-width: 300px !important;
+        max-width: 300px !important;
+        height: 450px !important;
+        min-height: 450px !important;
+        max-height: 450px !important;
+        right: -40px !important;
+    }
+}
+
+/* Sugerencias */
+
+.sugerencias-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    background: #f0f0f0;
+}
+
+.chip-sugerencia {
+    background: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid var(--rosa-principal);
+    transition: all 0.2s;
+}
+
+.chip-sugerencia:hover {
+    background: var(--rosa-principal);
+    transform: scale(1.05);
+}
+
+/* Indicador escritura */
+
+.indicador-escritura {
+    display: flex;
+    gap: 4px;
+    padding: 15px 20px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.indicador-escritura span {
+    width: 8px;
+    height: 8px;
+    background: var(--rosa-principal);
+    border-radius: 50%;
+    animation: escribir 1.4s infinite;
+}
+
+.indicador-escritura span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.indicador-escritura span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes escribir {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    30% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+/* Datos estructurados (tarjetas en chat) */
+
+.datos-container {
+    margin-left: 20px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #e8f4f8;
+    border-radius: 10px;
+    font-size: 13px;
+    border-left: 3px solid var(--azul-profundo);
+}
+
+.datos-titulo {
+    font-weight: bold;
+    color: var(--azul-profundo);
+    margin-bottom: 8px;
+}
+
+.datos-fila {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+
+/* Header del chat */
+
+.chat-header {
+    background: var(--rosa-principal);
+    color: var(--texto-oscuro);
+    padding: 15px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+}
+
+.chat-header button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--texto-oscuro);
+    transition: transform 0.2s;
+}
+
+.chat-header button:hover {
+    transform: scale(1.2);
+}
+
+/* Input del chat */
+
+.chat-input-container {
+    display: flex;
+    padding: 10px;
+    background: white;
+    border-top: 1px solid #eee;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--rosa-principal);
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+}
+
+.chat-input:focus {
+    border-color: var(--azul-profundo);
+}
+
+.chat-send-btn {
+    width: 45px;
+    height: 45px;
+    margin-left: 10px;
+    background: var(--rosa-principal);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.chat-send-btn:hover {
+    transform: scale(1.1);
+    background: var(--rosa-suave);
+}
+
+/* Responsiveness */
+
+@media (max-width: 768px) {
+    .asistente-flotante {
+        width: 120px;
+        bottom: 60px;
+    }
+    
+    .asistente-flotante.left { left: 10px; }
+    .asistente-flotante.right { right: 10px; }
+    
+    .bocadillo {
+        min-width: 250px;
+        max-width: 280px;
+    }
+    
+    .bocadillo-input {
+        min-width: 280px;
+    }
+    
+    .bocadillo.bocadillo-chat {
+        width: 320px !important;
+        max-width: 320px !important;
+    }
+    
+    #chat-mensajes {
+        min-height: 250px;
+        max-height: 350px;
+    }
+}
+
+/* Utilidades */
+
+.text-center {
+    text-align: center;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.flex {
+    display: flex;
+}
+
+.gap-10 {
+    gap: 10px;
+}
+
+/* Ocultar elementos */
+.hidden {
+    display: none !important;
+}

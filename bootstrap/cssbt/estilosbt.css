@@ -1,0 +1,47 @@
+/* TIPOGRAFÍAS */
+.playfair {
+    font-family: "Playfair Display", serif;
+}
+
+.inter {
+    font-family: "Inter", sans-serif;
+}
+
+.font-title{
+    
+    font-family: 'DM Serif Display', serif;
+}
+
+.font-mono{ 
+    font-family: 'Inconsolata', monospace;
+}
+
+.font-accent{ 
+    font-family: 'Poppins', sans-serif;
+}
+
+/* IMÁGENES DEL ACORDEÓN */
+.img-acordeon {
+    width: 40px !important;
+    height: 40px !important;
+    object-fit: cover !important;
+    border-radius: 4px !important;
+}
+
+/* AJUSTES ESPECÍFICOS DEL CARRUSEL */
+.carousel-img-bg {
+    background-color: #f4f1e4 !important;
+}
+
+/* LOGO */
+.img-logo {
+    height: 60px;
+    width: auto;
+}
+
+/* IMÁGENES DEL CARROUSEL */
+.img-carousel{
+    height: 400px; 
+    object-fit: contain; 
+    background-color: #f4f1e4;
+}

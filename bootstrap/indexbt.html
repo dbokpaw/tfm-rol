@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas — Mi rincón en la web</title>
+    <link rel="icon" type="icon" href="img/iconcito acfa.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="cssbt/estilosbt.css">
+    <link rel="icon" type="icon" href="../img/iconcito acfa.png">
+  </head>
+
+<body class="bg-white">
+    <!--Encabezado-->
+    <header class="bg-light py-3">
+        <div class="container d-flex align-items-center">
+            <a href="#">
+                <img src="imgbt/logo gif.gif" alt="Logo" class="me-3 img-logo">
+            </a>
+            <h1 class="mb-0 playfair text-danger">Mi rincón en la web</h1>
+        </div>
+    </header>
+
+    <!-- Menú de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active text-dark" href="../index.php" aria-current="page">Inicio</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-dark" href="#" id="webDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Web</a>
+                        <ul class="dropdown-menu bg-light" aria-labelledby="webDropdown">
+                            <li><a class="dropdown-item" href="../aficiones.php">Aficiones</a></li>
+                            <li><a class="dropdown-item" href="../contactar.php">Contactar</a></li>
+                            <li><a class="dropdown-item" href="../comprar.php">Comprar</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="#">Productos</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-dark" href="#" id="ofertasDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ofertas</a>
+                        <ul class="dropdown-menu bg-light" aria-labelledby="ofertasDropdown">
+                            <li><a class="dropdown-item" href="#">Libros</a></li>
+                            <li><a class="dropdown-item" href="#">Portadas</a></li>
+                            <li><a class="dropdown-item" href="#">Material papelería</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="#">Compras</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Buscar">
+                    <button class="btn btn-outline-dark" type="submit">Buscar</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container my-4">
+        <!-- Sección destacada -->
+        <section class="mb-5">
+            <h1 class="playfair text-center mb-4 text-danger border-bottom border-danger-subtle pb-2">Galería destacada</h1>
+            
+            <div class="row g-4 align-items-stretch">
+                <!-- Columna izquierda -->
+                <div class="col-12 col-md-12 col-lg-3">
+                    <div class="p-4 h-100 rounded bg-light border">
+                        <img src="imgbt/250925separador.png" 
+                             alt="Imagen izquierda" 
+                             class="img-fluid rounded mb-3">
+                        <div>
+                            <h5 class="playfair text-danger">Libros destacados</h5>
+                            <p class="inter text-secondary">Obras más vendidas del mes con descuentos exclusivos.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Columna central - Carrusel -->
+                <div class="col-12 col-md-12 col-lg-6">
+                    <div class="p-3 rounded bg-light border">
+                        <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                            </div>
+                            
+                            <div class="carousel-inner rounded">
+                                <div class="carousel-item active">
+                                    <img src="imgbt/Portada ACFA A5.png" 
+                                         class="d-block w-100 img-carousel" 
+                                         alt="Portada ACFA">
+                                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                                        <h5>As chalk fades away</h5>
+                                        <p>Ficción contemporánea · Romance - Edición especial</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="carousel-item">
+                                    <img src="imgbt/Portada LPDBH.png" 
+                                         class="d-block w-100 img-carousel" 
+                                         alt="Portada LPDBH">
+                                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                                        <h5>La parábola de la buena hija</h5>
+                                        <p>Ciencia ficción - Preventa</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="carousel-item">
+                                    <img src="imgbt/sympathy for lady fiction 3.png" 
+                                         class="d-block w-100 img-carousel" 
+                                         alt="Sympathy for lady fiction">
+                                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                                        <h5>Sympathy for lady fiction</h5>
+                                        <p>Fantasía · Romance · Misterio - Tercera edición con contenido extra</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Siguiente</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Columna derecha -->
+                <div class="col-12 col-md-12 col-lg-3">
+                    <div class="p-4 h-100 rounded bg-light border">
+                        <img src="imgbt/paleta.png" 
+                             alt="Imagen derecha" 
+                             class="img-fluid rounded mb-3">
+                        <div>
+                            <h5 class="playfair text-danger">Portadas exclusivas</h5>
+                            <p class="inter text-secondary">Diseños únicos y personalizados para tus proyectos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección ofertas -->
+        <section class="mb-5">
+            <h2 class="playfair text-center mb-4 text-danger border-bottom border-danger-subtle pb-2">Ofertas especiales</h2>
+            
+            <div class="row g-4">
+                <!-- Columna izquierda: el jumbotron -->
+                <div class="col-12 col-lg-6">
+                    <div class="p-4 h-100 rounded bg-light border">
+                        <div class="p-4 rounded bg-danger-subtle">
+                            <h3 class="playfair mb-3 text-danger">Producto destacado</h3>
+                            <img src="imgbt/Portada ACFA A5.png" 
+                                 alt="Producto destacado" 
+                                 class="img-fluid rounded mb-3">
+                            <h4 class="playfair text-dark">Colección completa ACFA</h4>
+                            <p class="inter mb-3 text-secondary">Disfruta de la bilogía completa de "As Chalk Fades Away" con un 30% de descuento. Incluye edición especial con contenido extra, entrevistas exclusivas y marcapáginas de regalo.</p>
+                            <button class="btn btn-danger text-light font-mono">Ampliar información</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Columna derecha: el acordeón -->
+                <div class="col-12 col-lg-6">
+                    <div class="p-4 h-100 rounded bg-light border">
+                        <div class="accordion" id="ofertasAccordion">
+                            <!-- Primer item -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        <div class="d-flex align-items-center w-100">
+                                            <div class="d-flex align-items-center me-3">
+                                                <img src="imgbt/Portada LPDBH.png" alt="LPDBH" class="rounded img-acordeon">
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="fw-bold text-dark">La parábola de la buena hija</span>
+                                                    <span class="text-success fw-bold ms-2">€19.99</span>
+                                                </div>
+                                                <small class="text-muted d-block">Novela de ciencia ficción</small>
+                                            </div>
+                                        </div>
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#ofertasAccordion">
+                                    <div class="accordion-body">
+                                        <p class="text-secondary">Edición limitada con firma del autor. Tapa dura, 320 páginas. Incluye prólogo exclusivo.</p>
+                                        <div class="d-flex justify-content-between align-items-center mt-3">
+                                            <span class="badge bg-dark font-accent">Envío gratis</span>
+                                            <button class="btn btn-danger btn-sm text-light font-mono">Añadir al carrito</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Segundo item -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        <div class="d-flex align-items-center w-100">
+                                            <div class="d-flex align-items-center me-3">
+                                                <img src="imgbt/sympathy for lady fiction 3.png" alt="Sympathy" class="rounded img-acordeon">
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="fw-bold text-dark">Sympathy for Lady Fiction</span>
+                                                    <span class="text-success fw-bold ms-2">€15.99</span>
+                                                </div>
+                                                <small class="text-muted d-block">Tercera edición ampliada</small>
+                                            </div>
+                                        </div>
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#ofertasAccordion">
+                                    <div class="accordion-body">
+                                        <p class="text-secondary">Incluye capítulos exclusivos y entrevista con la autora. Tapa blanda, 280 páginas. Versión revisada y corregida.</p>
+                                        <div class="d-flex justify-content-between align-items-center mt-3">
+                                            <span class="badge bg-danger font-accent">-30%</span>
+                                            <button class="btn btn-danger btn-sm text-light font-mono">Añadir al carrito</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Tercer item -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        <div class="d-flex align-items-center w-100">
+                                            <div class="d-flex align-items-center me-3">
+                                                <img src="imgbt/250925separador.png" alt="Separador" class="rounded img-acordeon">
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="fw-bold text-dark">Pack separadores</span>
+                                                    <span class="text-success fw-bold ms-2">€12.99</span>
+                                                </div>
+                                                <small class="text-muted d-block">Set de 6 separadores</small>
+                                            </div>
+                                        </div>
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#ofertasAccordion">
+                                    <div class="accordion-body">
+                                        <p class="text-secondary">Set de 6 separadores de libros con diseños exclusivos. Material resistente y laminado. Ideal para regalo.</p>
+                                        <div class="d-flex justify-content-between align-items-center mt-3">
+                                            <span class="badge bg-success font-accent">Más vendido</span>
+                                            <button class="btn btn-danger btn-sm text-light font-mono">Añadir al carrito</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de compras -->
+        <section class="mb-5">
+            <h2 class="playfair text-center mb-4 text-danger border-bottom border-danger-subtle pb-2">Compras</h2>
+            
+            <div class="row g-4">
+                <!-- Columna izquierda: el formulario -->
+                <div class="col-12 col-lg-6">
+                    <div class="p-4 h-100 rounded bg-light border">
+                        <h3 class="playfair mb-4 text-danger">Datos de compra</h3>
+                        <form>
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label playfair">Nombre completo</label>
+                                <input type="text" class="form-control playfair" id="nombre" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label playfair">Email</label>
+                                <input type="email" class="form-control playfair" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="direccion" class="form-label playfair">Dirección de envío</label>
+                                <textarea class="form-control playfair" id="direccion" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="tarjeta" class="form-label playfair">Número de tarjeta</label>
+                                <input type="text" class="form-control playfair" id="tarjeta" required>
+                            </div>
+                            <button type="submit" class="btn btn-danger w-100 text-light font-mono">Completar compra</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Columna derecha: info legal -->
+                <div class="col-12 col-lg-6">
+                    <div class="p-4 h-100 rounded bg-light border">
+                        <h3 class="playfair mb-4 text-danger">Políticas de compra</h3>
+                        <div>
+                            <h5 class="playfair text-dark">Envíos y entregas</h5>
+                            <p class="inter text-secondary">• Envío gratuito en compras superiores a €25</p>
+                            <p class="inter text-secondary">• En la península los pedidos tardarán de 3 a 5 días laborables</p>
+                            <p class="inter text-secondary">• En Islas Baleares los pedidos tardarán de 5 a 7 días laborables</p>
+                            <p class="inter text-secondary">• Seguimiento en tiempo real disponible</p>
+                            
+                            <h5 class="playfair mt-4 text-dark">Devoluciones</h5>
+                            <p class="inter text-secondary">• 30 días para devoluciones</p>
+                            <p class="inter text-secondary">• Los productos deben estar en perfecto estado</p>
+                            <p class="inter text-secondary">• El reembolso será procesado en 5-7 días hábiles</p>
+                            
+                            <h5 class="playfair mt-4 text-dark">Garantía y soporte</h5>
+                            <p class="inter text-secondary">• Todos los productos cuentan con garantía de 1 año</p>
+                            <p class="inter text-secondary">• Soporte técnico incluido para productos digitales</p>
+                            <p class="inter text-secondary">• Atención al cliente disponible 24/7 por email</p>
+                            
+                            <h5 class="playfair mt-4 text-dark">Formas de pago</h5>
+                            <p class="inter text-secondary">• Tarjetas de crédito/débito (Visa, MasterCard)</p>
+                            <p class="inter text-secondary">• PayPal y transferencia bancaria</p>
+                            <p class="inter text-secondary">• Pago contra reembolso disponible</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <address class="inter mb-2">
+                        Contacto: <a href="mailto:sogonz06@ucm.es" class="text-light text-decoration-underline">Sofía González</a><br>
+                        Universidad Complutense de Madrid
+                    </address>
+                    <small class="inter">&copy; 2025 Sofía González. Esta web ha sido diseñada para la asignatura Tecnologías Web.</small>
+                    <div class="mt-3">
+                        <a href="#" class="text-light me-3 text-decoration-underline">Política de privacidad</a>
+                        <a href="#" class="text-light me-3 text-decoration-underline">Términos y condiciones</a>
+                        <a href="#" class="text-light text-decoration-underline">Aviso legal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Bootstrap (para desplegable) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

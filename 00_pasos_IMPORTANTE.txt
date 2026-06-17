@@ -1,0 +1,10 @@
+## Ejecutar el script para crear base de datos e iniciar bots
+    0. Carpeta tfm_rol guardada en htdocs de XAMPP
+    1. Abrir terminal (ctrl + ñ)
+    2. En tfm_rol ejecutar comando "py api/insertar_bocm.py"
+    3. En tfm_rol ejecutar comando "py api/modelos.py"
+    4. En tfm_rol ejecutar comando "py api/app.py"
+    5. En XAMPP control panel v3.3.0., activar module Apache.
+    5. Entrar en http://localhost/tfm_rol/universo.php
+
+✅ Base de datos creada/verificada en: C:\Users\USUARIO\Downloads\XAMPP\htdocs\tfm_rol\tfm_rol.db

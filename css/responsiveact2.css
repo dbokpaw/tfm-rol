@@ -1,0 +1,1447 @@
+/* Variables actualizadas */
+:root {
+    --menu-speed: var(--transition-speed);
+    --overlay-color: rgba(79, 78, 78, 0.7);
+}
+
+.role-admin {
+    --overlay-color: rgba(26, 26, 46, 0.8);
+}
+
+/* ESTILOS PARA EL MENÚ HAMBURGUESA */
+/* Ocultar el checkbox */
+#menuToggle {
+    display: none;
+}
+
+/* Estilos para el botón hamburguesa */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 24px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1001;
+    margin-right: 15px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-primary);
+    border-radius: 3px;
+    transition: all var(--transition-speed) ease;
+}
+
+/* Overlay para cerrar menú */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--overlay-color);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+}
+
+/* AJUSTES ESPECÍFICOS PARA IMÁGENES */
+
+/* Ajustar imágenes de hobbies/aficiones */
+.hobby-image img {
+    width: 200px !important;
+    height: 150px !important;
+    max-width: 200px !important;
+    max-height: 150px !important;
+    object-fit: cover;
+}
+
+/* Ajustar imágenes de libros */
+.book-image img {
+    width: 150px !important;
+    height: 200px !important;
+    max-width: 150px !important;
+    max-height: 200px !important;
+    object-fit: cover;
+}
+
+/* Ajustar GIF del sidebar */
+.sidebar .gif-container img {
+    width: 200px !important;
+    max-width: 200px !important;
+    height: auto !important;
+}
+
+/* Asegurar que se mantengan centradas */
+.hobby-image, .book-image, .gif-container {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Imágenes generales (excepto las específicas) */
+img:not(.hobby-image img):not(.book-image img):not(.sidebar .gif-container img) {
+    max-width: 100%;
+    height: auto;
+}
+
+/* MEDIA QUERIES PARA TABLET Y DISPOSITIVOS MEDIANOS (900px) */
+@media (max-width: 900px) {
+    /* Ajustar layout principal */
+    .container {
+        flex-direction: column;
+        min-height: auto;
+    }
+    
+    .sidebar, .content {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 20px !important;
+    }
+    
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-primary);
+        box-shadow: 0 2px 8px var(--shadow-primary);
+    }
+    
+    .content {
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+    }
+    
+    /* Ajustar grids */
+    .hobbies-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    
+    .books-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    /* Navbar actualizado */
+    .navbar {
+        flex-wrap: wrap;
+        padding: 10px 15px;
+        background: linear-gradient(135deg, var(--bg-navbar), var(--bg-secondary));
+    }
+    
+    /* Mostrar menú hamburguesa */
+    .menu-toggle {
+        display: flex;
+    }
+    
+    /* Ocultar barra de búsqueda en tablet */
+    .search-bar {
+        width: 200px;
+        margin-top: 10px;
+        order: 3;
+        flex: 1;
+        min-width: 100%;
+    }
+    
+    /* Ocultar menú principal, mostrar con hamburguesa */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -300px;
+        width: 280px;
+        height: 100vh;
+        background: linear-gradient(180deg, var(--bg-navbar) 0%, var(--bg-secondary) 100%);
+        box-shadow: -4px 0 20px var(--shadow-dark);
+        display: flex;
+        flex-direction: column;
+        padding: 80px 20px 20px;
+        transition: right var(--transition-speed) ease;
+        z-index: 1000;
+    }
+    
+    .nav-menu a {
+        padding: 12px 16px;
+        margin: 5px 0;
+        border-radius: 8px;
+        border-left: 4px solid transparent;
+        text-align: left;
+        color: var(--text-primary);
+    }
+    
+    .nav-menu a:hover {
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        color: white;
+        border-left-color: var(--accent-secondary);
+        box-shadow: 0 4px 12px var(--shadow-secondary);
+    }
+    
+    /* Mostrar menú cuando el checkbox está marcado */
+    #menuToggle:checked ~ .nav-menu {
+        right: 0;
+    }
+    
+    #menuToggle:checked ~ .menu-overlay {
+        display: block;
+        opacity: 1;
+    }
+    
+    /* Animación hamburguesa a X */
+    #menuToggle:checked + .menu-toggle span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+    }
+    
+    #menuToggle:checked + .menu-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    #menuToggle:checked + .menu-toggle span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+    
+    /* Sidebar actualizado */
+    .sidebar {
+        background: linear-gradient(135deg, var(--bg-sidebar), var(--bg-secondary));
+    }
+    
+    /* Ajustar tamaños de imágenes para tablet */
+    .hobby-image img {
+        width: 180px !important;
+        height: 135px !important;
+        max-width: 180px !important;
+        max-height: 135px !important;
+    }
+    
+    .book-image img {
+        width: 135px !important;
+        height: 180px !important;
+        max-width: 135px !important;
+        max-height: 180px !important;
+    }
+    
+    .sidebar .gif-container img {
+        width: 180px !important;
+        max-width: 180px !important;
+    }
+    
+    /* Ajustar bloques de texto */
+    .bloquetexto1, .bloquetexto2 {
+        padding: 12px;
+        font-size: 0.9em;
+    }
+    
+    /* Ajustar tarjetas */
+    .hobby-card, .book-card {
+        padding: 15px;
+    }
+}
+
+/* MEDIA QUERIES - TABLET PEQUEÑA Y MÓVIL (768px) */
+@media (max-width: 768px) {
+    /* Ajustar navbar */
+    .nav-buttons {
+        gap: 5px;
+    }
+    
+    .nav-buttons button {
+        font-size: 16px;
+        padding: 6px 10px;
+    }
+    
+    /* Ajustar botón de rol */
+    #roleToggle {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    #roleToggle .role-text {
+        display: none;
+    }
+    
+    #roleToggle .role-icon {
+        font-size: 18px;
+        margin: 0;
+    }
+    
+    /* Ajustar contenido principal */
+    .content {
+        padding: 15px !important;
+    }
+    
+    /* Ajustar grids */
+    .hobbies-gallery {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .books-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .categories-grid, .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Ajustar tamaños de imágenes para móvil grande */
+    .hobby-image img {
+        width: 160px !important;
+        height: 120px !important;
+        max-width: 160px !important;
+        max-height: 120px !important;
+    }
+    
+    .book-image img {
+        width: 120px !important;
+        height: 160px !important;
+        max-width: 120px !important;
+        max-height: 160px !important;
+    }
+    
+    .sidebar .gif-container img {
+        width: 160px !important;
+        max-width: 160px !important;
+    }
+    
+    /* Ajustar formularios */
+    .form-input, .form-textarea, .form-select {
+        font-size: 16px; /* Evitar zoom en iOS */
+        padding: 14px;
+    }
+    
+    .form-fieldset {
+        padding: 15px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .submit-btn, .reset-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    /* Ajustar timeline */
+    .timeline {
+        flex-direction: column;
+        padding: 0;
+    }
+    
+    .timeline::before {
+        top: 0;
+        left: 50%;
+        width: 3px;
+        height: 100%;
+        transform: translateX(-50%);
+    }
+    
+    .timeline-node {
+        margin: 20px 0;
+    }
+    
+    /* Validación responsive actualizada */
+    .form-input:invalid {
+        border-color: var(--accent-error);
+        background: linear-gradient(135deg, var(--bg-card), rgba(255, 107, 107, 0.05));
+    }
+    
+    .form-input:valid {
+        border-color: var(--accent-success);
+        background: linear-gradient(135deg, var(--bg-card), rgba(78, 205, 196, 0.05));
+    }
+    
+    /* Focus states */
+    .menu-toggle:focus-visible,
+    .nav-menu a:focus-visible {
+        outline: 2px solid var(--accent-primary);
+        outline-offset: 2px;
+    }
+    
+    #menuToggle:focus-visible + .menu-toggle {
+        outline: 2px solid var(--accent-primary);
+        outline-offset: 2px;
+    }
+}
+
+/* MEDIA QUERIES PARA MÓVILES PEQUEÑOS (480px) */
+@media (max-width: 480px) {
+    /* Ajustar navbar */
+    .navbar {
+        padding: 8px 10px;
+    }
+    
+    .nav-buttons {
+        gap: 3px;
+    }
+    
+    .nav-buttons button {
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+    
+    /* Botón de rol en móvil */
+    #roleToggle {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Menú hamburguesa más pequeño */
+    .menu-toggle {
+        width: 24px;
+        height: 20px;
+    }
+    
+    .nav-menu {
+        width: 240px;
+    }
+    
+    /* Ajustar grids */
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .books-gallery {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Ajustar tamaños de imágenes para móvil pequeño */
+    .hobby-image img {
+        width: 140px !important;
+        height: 105px !important;
+        max-width: 140px !important;
+        max-height: 105px !important;
+    }
+    
+    .book-image img {
+        width: 105px !important;
+        height: 140px !important;
+        max-width: 105px !important;
+        max-height: 140px !important;
+    }
+    
+    .sidebar .gif-container img {
+        width: 140px !important;
+        max-width: 140px !important;
+    }
+    
+    /* Ajustar tarjetas */
+    .hobby-card, .book-card {
+        padding: 12px;
+    }
+    
+    /* Ajustar formularios */
+    .contact-form, .purchase-form, .results-container {
+        padding: 15px;
+    }
+    
+    /* Ajustar botones de formulario */
+    .submit-btn, .reset-btn {
+        padding: 14px 20px;
+        min-width: auto;
+        width: 100%;
+    }
+    
+    /* Estados táctiles */
+    .nav-menu a:active {
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        color: white;
+    }
+    
+    button:active, .submit-btn:active {
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        transform: scale(0.95);
+    }
+    
+    .menu-toggle:active span {
+        background: var(--accent-secondary);
+    }
+    
+    /* Ocultar barra de búsqueda en móvil */
+    .search-bar {
+        display: none;
+    }
+    
+    /* Mostrar icono de búsqueda alternativa */
+    .search-toggle {
+        display: inline-block;
+        background: none;
+        border: none;
+        font-size: 18px;
+        color: var(--text-primary);
+        cursor: pointer;
+    }
+}
+
+/* MEDIA QUERIES PARA MÓVILES MUY PEQUEÑOS (320px) */
+@media (max-width: 320px) {
+    .content h1 {
+        font-size: 1.2em;
+    }
+    
+    .bloquetexto1, .bloquetexto2 {
+        font-size: 0.8em;
+    }
+    
+    .form-label {
+        font-size: 0.9em;
+    }
+    
+    /* Ajustar tamaños de imágenes para móvil muy pequeño */
+    .hobby-image img {
+        width: 120px !important;
+        height: 90px !important;
+        max-width: 120px !important;
+        max-height: 90px !important;
+    }
+    
+    .book-image img {
+        width: 90px !important;
+        height: 120px !important;
+        max-width: 90px !important;
+        max-height: 120px !important;
+    }
+    
+    .sidebar .gif-container img {
+        width: 120px !important;
+        max-width: 120px !important;
+    }
+}
+
+/* ESTILOS ESPECÍFICOS PARA TEMA TÁCTIL */
+@media (hover: none) and (pointer: coarse) {
+    .nav-menu a:active {
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        color: white;
+    }
+    
+    button:active, .submit-btn:active, .filter-btn:active {
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        transform: scale(0.95);
+    }
+    
+    .menu-toggle:active span {
+        background: var(--accent-secondary);
+    }
+    
+    /* Aumentar área táctil */
+    .nav-buttons button,
+    .filter-btn,
+    .quantity-btn,
+    .number-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .form-input, .form-select, .form-textarea {
+        min-height: 44px;
+    }
+}
+
+/* ESTILOS PARA EVITAR DESBORDAMIENTOS */
+/* Prevenir overflow horizontal */
+body, .container, .content, .sidebar, .navbar {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Asegurar que las tablas sean responsive */
+.info-table, .data-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* Asegurar que los textos largos se ajusten */
+.texto-principal p, .bloquetexto1, .bloquetexto2,
+.hobby-content p, .book-description {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* ESTILOS ESPECÍFICOS PARA MODO ADMIN EN RESPONSIVE */
+.role-admin .nav-menu a:hover {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    box-shadow: 0 4px 12px rgba(0, 173, 181, 0.3);
+}
+
+.role-admin .form-input:invalid {
+    background: linear-gradient(135deg, var(--bg-card), rgba(255, 107, 107, 0.1));
+}
+
+.role-admin .form-input:valid {
+    background: linear-gradient(135deg, var(--bg-card), rgba(78, 205, 196, 0.1));
+}
+
+.role-admin .menu-overlay {
+    background: rgba(26, 26, 46, 0.8);
+}
+
+/* TRANSICIONES SUAVES */
+.navbar, .nav-menu, .sidebar, .content,
+.form-input, .form-textarea, .form-select,
+.submit-btn, .reset-btn, .menu-toggle span,
+.hobby-card, .book-card, .service-card,
+.hobby-image img, .book-image img, .sidebar .gif-container img {
+    transition: all var(--transition-speed) ease;
+}
+
+/* AJUSTES PARA EL BOTÓN DE CAMBIO DE ROL */
+@media (max-width: 768px) {
+    #roleToggle .role-text {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    #roleToggle {
+        min-width: 36px;
+        min-height: 36px;
+    }
+}
+
+/* ARREGLOS PARA FORMULARIOS EN MÓVIL */
+@media (max-width: 768px) {
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+        color: var(--text-light);
+        opacity: 0.8;
+    }
+    
+    /* Asegurar buen contraste */
+    .form-label, .form-hint, .quantity-label, .quantity-subtotal {
+        color: var(--text-primary);
+    }
+    
+    .form-hint {
+        color: var(--text-secondary);
+    }
+}
+
+/* MEJORAS DE ACCESIBILIDAD */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* CORRECCIÓN PARA IOS */
+@supports (-webkit-touch-callout: none) {
+    .content {
+        min-height: -webkit-fill-available;
+    }
+    
+    /* Evitar zoom automático en inputs en iOS */
+    input, textarea, select {
+        font-size: 16px !important;
+    }
+}
+
+/* PARA EL RESPONSIVE */
+/* ESTILOS ADICIONALES PARA RESPONSIVE */
+
+/* Prevenir desbordamiento en formularios */
+.form-input, .form-textarea, .form-select {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Ajustar contenedores para móvil */
+@media (max-width: 768px) {
+    .container {
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Asegurar que el contenido no se salga */
+    .content h1, .content h2, .content h3 {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    /* Ajustar padding en móvil */
+    .content, .sidebar, .navbar {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    
+    /* Ajustar grids en móvil */
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Ajustar timeline en móvil */
+    .timeline-content {
+        padding: 15px;
+        min-height: 200px;
+    }
+}
+
+/* Corrección específica para desbordamiento horizontal */
+* {
+    max-width: 100%;
+}
+
+/* Aseguramos que las tablas sean scrollables */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Ajusta imágenes en móvil */
+@media (max-width: 480px) {
+    .hobby-image img, .book-image img {
+        width: 100%;
+        height: auto;
+        max-width: 100% !important;
+    }
+    
+    .sidebar .gif-container img {
+        width: 80%;
+        max-width: 150px;
+    }
+}
+
+/* Fix para ios */
+@supports (-webkit-touch-callout: none) {
+    input, textarea, select {
+        font-size: 16px !important; /* Evita zoom automático */
+    }
+}
+
+/* Ajustes responsive para la info de usuario */
+@media (max-width: 768px) {
+    .user-info {
+        margin-left: 0.5rem;
+        padding: 0.4rem 0.8rem;
+    }
+    
+    .user-name {
+        display: none;
+    }
+    
+    .user-sidebar-info {
+        padding: 1rem;
+    }
+    
+    .user-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+}
+/* ============================================
+   ESTILOS ESPECÍFICOS PARA LA PÁGINA UNIVERSO
+   ============================================ */
+
+/* Contenedor principal del universo */
+.universo-page {
+    width: 100%;
+    min-height: 600px;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--shadow-dark);
+}
+
+.universo-content {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+    background-image: url('../img/fondo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: visible; /* Cambiado de hidden a visible */
+    padding: 20px;
+}
+
+/* Capa de estrellas */
+.universo-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.2) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.25) 1px, transparent 1px),
+                radial-gradient(circle at 30% 80%, rgba(255,255,255,0.2) 1px, transparent 1px),
+                radial-gradient(circle at 70% 20%, rgba(255,255,255,0.2) 1px, transparent 1px);
+    background-size: 200px 200px;
+    animation: twinkle 4s infinite alternate;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.5; }
+    50% { opacity: 0.9; }
+    100% { opacity: 0.5; }
+}
+
+/* Mensaje de bienvenida */
+.universo-mensaje {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(207, 149, 151, 0.2);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 40px;
+    font-family: var(--font-accent);
+    font-size: 1rem;
+    border: 1px solid rgba(207, 149, 151, 0.4);
+    box-shadow: 0 0 30px rgba(207, 149, 151, 0.3);
+    z-index: 5;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 15px rgba(207, 149, 151, 0.3); }
+    to { box-shadow: 0 0 30px rgba(207, 149, 151, 0.6); }
+}
+
+/* Contenedor de planetas */
+.planetas-container {
+    position: relative;
+    width: 100%;
+    height: 600px; /* Altura fija para consistencia */
+    z-index: 2;
+}
+
+/* Estilos base para planetas - CON SOMBREADO ROSA */
+.planeta {
+    position: absolute;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 3;
+    filter: drop-shadow(0 0 25px rgba(207, 149, 151, 0.7));
+    animation: float 6s infinite alternate ease-in-out;
+}
+
+/* Sombreado rosa más intenso en hover */
+.planeta:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 40px rgba(207, 149, 151, 0.9)) 
+            drop-shadow(0 0 60px rgba(205, 79, 91, 0.5));
+    z-index: 10;
+}
+
+/* Tamaños de planetas */
+.planeta.pequeno {
+    width: 80px;
+    height: 80px;
+}
+
+.planeta.mediano {
+    width: 120px;
+    height: 120px;
+}
+
+.planeta.grande {
+    width: 160px;
+    height: 160px;
+}
+
+/* Imágenes de planetas */
+.planeta img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: all 0.4s ease;
+    border-radius: 50%;
+}
+
+.planeta:hover img {
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+@keyframes float {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-20px); }
+}
+
+/* Tooltip con nombre del planeta - MEJORADO */
+.planeta::after {
+    content: attr(data-nombre);
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(207, 149, 151, 0.25);
+    backdrop-filter: blur(5px);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-family: var(--font-accent);
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease, bottom 0.3s ease;
+    pointer-events: none;
+    z-index: 20;
+    border: 1px solid rgba(207, 149, 151, 0.5);
+    box-shadow: 0 0 20px rgba(207, 149, 151, 0.3);
+}
+
+.planeta:hover::after {
+    opacity: 1;
+    bottom: -45px;
+}
+
+/* Anillos decorativos - CON TONO ROSA */
+.planeta.con-anillo {
+    position: relative;
+}
+
+.planeta.con-anillo::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 180%;
+    height: 25%;
+    background: rgba(207, 149, 151, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(15deg);
+    border: 2px solid rgba(207, 149, 151, 0.4);
+    box-shadow: 0 0 30px rgba(207, 149, 151, 0.3);
+    z-index: -1;
+    animation: ringRotate 10s infinite linear;
+}
+
+@keyframes ringRotate {
+    from { transform: translate(-50%, -50%) rotate(15deg); }
+    to { transform: translate(-50%, -50%) rotate(375deg); }
+}
+
+/* ============================================
+   ESTILOS ESPECÍFICOS PARA LA PÁGINA UNIVERSO
+   ============================================ */
+
+/* Contenedor principal del universo */
+.universo-page {
+    width: 100%;
+    min-height: 600px;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--shadow-dark);
+}
+
+.universo-content {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+    background-image: url('../img/fondo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: visible;
+    padding: 20px;
+}
+
+/* Capa de estrellas */
+.universo-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.2) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.25) 1px, transparent 1px),
+                radial-gradient(circle at 30% 80%, rgba(255,255,255,0.2) 1px, transparent 1px),
+                radial-gradient(circle at 70% 20%, rgba(255,255,255,0.2) 1px, transparent 1px);
+    background-size: 200px 200px;
+    animation: twinkle 4s infinite alternate;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.5; }
+    50% { opacity: 0.9; }
+    100% { opacity: 0.5; }
+}
+
+/* Mensaje de bienvenida */
+.universo-mensaje {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(207, 149, 151, 0.2);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 40px;
+    font-family: var(--font-accent);
+    font-size: 1rem;
+    border: 1px solid rgba(207, 149, 151, 0.4);
+    box-shadow: 0 0 30px rgba(207, 149, 151, 0.3);
+    z-index: 5;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 15px rgba(207, 149, 151, 0.3); }
+    to { box-shadow: 0 0 30px rgba(207, 149, 151, 0.6); }
+}
+
+/* Contenedor de planetas */
+.planetas-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    z-index: 2;
+}
+
+/* Estilos base para planetas - CON SOMBREADO ROSA */
+.planeta {
+    position: absolute;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 3;
+    filter: drop-shadow(0 0 25px rgba(207, 149, 151, 0.7));
+    animation: float 6s infinite alternate ease-in-out;
+}
+
+/* Sombreado rosa más intenso en hover */
+.planeta:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 40px rgba(207, 149, 151, 0.9)) 
+            drop-shadow(0 0 60px rgba(205, 79, 91, 0.5));
+    z-index: 10;
+}
+
+/* Tamaños de planetas */
+.planeta.pequeno {
+    width: 80px;
+    height: 80px;
+}
+
+.planeta.mediano {
+    width: 120px;
+    height: 120px;
+}
+
+.planeta.grande {
+    width: 160px;
+    height: 160px;
+}
+
+/* Imágenes de planetas */
+.planeta img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: all 0.4s ease;
+    border-radius: 50%;
+}
+
+.planeta:hover img {
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+@keyframes float {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-20px); }
+}
+
+/* Tooltip con nombre del planeta - MEJORADO */
+.planeta::after {
+    content: attr(data-nombre);
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(207, 149, 151, 0.25);
+    backdrop-filter: blur(5px);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-family: var(--font-accent);
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease, bottom 0.3s ease;
+    pointer-events: none;
+    z-index: 20;
+    border: 1px solid rgba(207, 149, 151, 0.5);
+    box-shadow: 0 0 20px rgba(207, 149, 151, 0.3);
+}
+
+.planeta:hover::after {
+    opacity: 1;
+    bottom: -45px;
+}
+
+/* ELIMINADAS LAS ELIPSES ROTATORIAS (con-anillo) */
+
+/* ============================================
+   RESPONSIVE PARA LA PÁGINA UNIVERSO
+   ============================================ */
+
+/* Escritorio grande */
+@media (min-width: 1400px) {
+    .universo-content, .planetas-container {
+        min-height: 700px;
+        height: 700px;
+    }
+}
+
+/* Escritorio mediano */
+@media (max-width: 1200px) {
+    .universo-content, .planetas-container {
+        min-height: 550px;
+        height: 550px;
+    }
+}
+
+/* Tablet landscape y mediana (hasta 1024px) */
+@media (max-width: 1024px) {
+    .universo-page {
+        min-height: 500px;
+    }
+    
+    .universo-content, .planetas-container {
+        min-height: 500px;
+        height: 500px;
+    }
+    
+    .planeta.grande {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .planeta.mediano {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .planeta.pequeno {
+        width: 70px;
+        height: 70px;
+    }
+    
+    /* Ajustar posiciones para tablet */
+    .planeta[style*="left: 15%"] { left: 10% !important; }
+    .planeta[style*="left: 10%"] { left: 5% !important; }
+    .planeta[style*="left: 20%"] { left: 12% !important; }
+    .planeta[style*="right: 5%"] { right: 3% !important; }
+    .planeta[style*="right: 10%"] { right: 5% !important; }
+}
+
+/* Tablet (hasta 900px) */
+@media (max-width: 900px) {
+    .universo-page {
+        margin-bottom: 20px;
+        min-height: 450px;
+    }
+    
+    .universo-content, .planetas-container {
+        min-height: 450px;
+        height: 450px;
+        padding: 15px;
+    }
+    
+    .universo-mensaje {
+        font-size: 0.9rem;
+        padding: 10px 20px;
+        top: 15px;
+        left: 15px;
+    }
+    
+    .planeta.grande {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .planeta.mediano {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .planeta.pequeno {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .planeta::after {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+    
+    /* Reorganizar posiciones para que no se solapen */
+    .planeta[style*="top: 10%"] { top: 8% !important; }
+    .planeta[style*="top: 40%"] { top: 38% !important; }
+    .planeta[style*="bottom: 15%"] { bottom: 12% !important; }
+    .planeta[style*="top: 30%"] { top: 28% !important; }
+    .planeta[style*="bottom: 20%"] { bottom: 15% !important; }
+    
+    /* Asegurar que Lirika se vea en tablet */
+    .planeta[data-nombre="Lirika"] {
+        right: 2% !important;
+    }
+}
+
+/* Móvil grande (hasta 768px) */
+@media (max-width: 768px) {
+    .universo-page {
+        margin-bottom: 15px;
+        border-radius: 12px;
+        min-height: 400px;
+    }
+    
+    .universo-content, .planetas-container {
+        min-height: 400px;
+        height: 400px;
+        padding: 10px;
+    }
+    
+    .universo-mensaje {
+        font-size: 0.8rem;
+        padding: 8px 15px;
+        top: 10px;
+        left: 10px;
+        z-index: 20;
+    }
+    
+    /* Redistribuir planetas para móvil - disposición más espaciada */
+    .planeta[data-nombre="Parábola"] {
+        top: 5% !important;
+        left: 5% !important;
+    }
+    
+    .planeta[data-nombre="Cinturón de Asteroides"] {
+        top: 25% !important;
+        left: 3% !important;
+    }
+    
+    .planeta[data-nombre="Narratio"] {
+        bottom: 5% !important;
+        left: 8% !important;
+    }
+    
+    .planeta[data-nombre="Lirika"] {
+        top: 15% !important;
+        right: 2% !important;
+    }
+    
+    .planeta[data-nombre="Logos"] {
+        bottom: 10% !important;
+        right: 3% !important;
+    }
+    
+    .planeta.grande {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .planeta.mediano {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .planeta.pequeno {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Móvil pequeño (hasta 480px) */
+@media (max-width: 480px) {
+    .universo-page {
+        min-height: 350px;
+    }
+    
+    .universo-content, .planetas-container {
+        min-height: 350px;
+        height: 350px;
+    }
+    
+    .universo-mensaje {
+        font-size: 0.7rem;
+        padding: 6px 12px;
+        top: 8px;
+        left: 8px;
+        border-radius: 30px;
+    }
+    
+    /* Ajuste fino para móvil pequeño */
+    .planeta[data-nombre="Parábola"] {
+        top: 3% !important;
+        left: 3% !important;
+    }
+    
+    .planeta[data-nombre="Cinturón de Asteroides"] {
+        top: 20% !important;
+        left: 2% !important;
+    }
+    
+    .planeta[data-nombre="Narratio"] {
+        bottom: 3% !important;
+        left: 5% !important;
+    }
+    
+    .planeta[data-nombre="Lirika"] {
+        top: 12% !important;
+        right: 1% !important;
+    }
+    
+    .planeta[data-nombre="Logos"] {
+        bottom: 8% !important;
+        right: 2% !important;
+    }
+    
+    .planeta.grande {
+        width: 85px;
+        height: 85px;
+    }
+    
+    .planeta.mediano {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .planeta.pequeno {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .planeta::after {
+        font-size: 0.65rem;
+        padding: 3px 8px;
+        bottom: -25px;
+    }
+    
+    .planeta:hover::after {
+        bottom: -30px;
+    }
+}
+
+/* Móvil muy pequeño (hasta 360px) */
+@media (max-width: 360px) {
+    .universo-page {
+        min-height: 300px;
+    }
+    
+    .universo-content, .planetas-container {
+        min-height: 300px;
+        height: 300px;
+    }
+    
+    .universo-mensaje {
+        font-size: 0.65rem;
+        padding: 4px 10px;
+    }
+    
+    /* Compactar aún más para pantallas muy pequeñas */
+    .planeta.grande {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .planeta.mediano {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .planeta.pequeno {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .planeta::after {
+        display: none;
+    }
+}
+
+/* ============================================
+   MODO ADMIN PARA LA PÁGINA UNIVERSO
+   ============================================ */
+.role-admin .universo-mensaje {
+    background: rgba(0, 173, 181, 0.2);
+    border-color: rgba(0, 173, 181, 0.4);
+    box-shadow: 0 0 30px rgba(0, 173, 181, 0.3);
+}
+
+.role-admin .planeta {
+    filter: drop-shadow(0 0 25px rgba(0, 173, 181, 0.7));
+}
+
+.role-admin .planeta:hover {
+    filter: drop-shadow(0 0 40px rgba(0, 173, 181, 0.9)) 
+            drop-shadow(0 0 60px rgba(0, 255, 245, 0.5));
+}
+
+.role-admin .planeta::after {
+    background: rgba(0, 173, 181, 0.25);
+    border-color: rgba(0, 173, 181, 0.5);
+    box-shadow: 0 0 20px rgba(0, 173, 181, 0.3);
+}
+
+/* ============================================
+   MEJORAS DE ACCESIBILIDAD
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .planeta,
+    .universo-mensaje {
+        animation: none !important;
+    }
+    
+    .planeta:hover {
+        transform: scale(1.05);
+    }
+}
+
+/* ============================================
+   SOPORTE TÁCTIL
+   ============================================ */
+@media (hover: none) and (pointer: coarse) {
+    .planeta:active {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 30px rgba(207, 149, 151, 0.8));
+    }
+    
+    .planeta::after {
+        opacity: 1;
+        bottom: -40px;
+        background: rgba(207, 149, 151, 0.4);
+    }
+}
